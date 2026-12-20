@@ -31,7 +31,9 @@ function copyTree(source: string, target: string): void {
 }
 
 mkdirSync(outputDir, { recursive: true });
-chmodSync(outputDir, 0o755);
+// Never chmod outputDir itself: in the grader it is a root-owned mount
+// point and chmod would fail with EPERM. Only the entries created inside
+// it get their permissions set (copyTree and the dossier write below).
 copyTree(join(repoRoot, "game"), join(outputDir, "game"));
 if (existsSync(join(repoRoot, "screenshots"))) {
   copyTree(join(repoRoot, "screenshots"), join(outputDir, "screenshots"));
